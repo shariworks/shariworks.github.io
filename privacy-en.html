@@ -29,6 +29,10 @@
     <h4>Save transfer with a Google Account</h4>
     <p>This feature is optional. If you choose to back up, the game sends your game records, as of the last settled expedition, over HTTPS and stores them in the AbyssalBound-only area of Google Drive for the Google Account you select. The game records on Google Drive are used to restore them with the same Google Account that made the backup. The app does not obtain the email address of your Google Account through this feature.</p>
 
+    <h4 id="abyssalbound-ranking">Online leaderboard</h4>
+    <p>To display and update the leaderboard, the app sends the random identifier in your save data, your hero name, your highest cleared boss level, and the submission time over HTTPS. We use Cloudflare Workers and Cloudflare D1 to run the leaderboard and store this information, along with the times your record was set and last updated, to calculate rankings and manage records. To prevent fraud, we use Google Play Integrity to check the app and device and store a summary of the verdict.</p>
+    <p>Other players can see your rank, hero name, and highest cleared boss level. We do not publish your random identifier or the verdict summary on the leaderboard.</p>
+
     <h4>Rewarded ads and consent settings</h4>
     <p>We use Google AdMob and the Google User Messaging Platform for optional rewarded ads and for managing ad-related consent. To deliver ads, measure their effectiveness, diagnose the service, prevent fraud, and for similar purposes, Google may collect and process your IP address (which may be used to estimate your approximate location), information about your in-app activity and video viewing, diagnostic information, and device or account identifiers such as the advertising ID.</p>
     <p>If you need to change your consent, you can review and change it from "Ad privacy settings", shown in the in-game Settings. You can manage your advertising ID in the Android settings of your device.</p>
@@ -45,13 +49,14 @@
     <h4>Retention period and how to delete</h4>
     <p>We keep what we receive in a bug report for as long as investigating and fixing it takes. To ask for deletion, use the contact in "1. Inquiries and information management".</p>
     <p>You can delete the game records and settings on your device by clearing AbyssalBound's storage in the Android app settings. Backups on Google Drive are kept by that service, and you can erase them by deleting AbyssalBound's app data in Google Drive. For how Google handles your Google Play purchase history and the information it collects for advertising and other purposes, see Google's policies.</p>
+    <p>Clearing app storage on your device or hiding a record from the leaderboard does not delete that record from the server. To ask about how long leaderboard records are kept or to request deletion, use the contact in section 1, "Inquiries and information management".</p>
     <p><a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a><br>
     <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use its services</a></p>
 
     <h2>4. Revisions</h2>
     <p>If our handling changes, we will update this page.</p>
     <p>Established: September 17, 2026<br>
-    Revised: December 11, 2026</p>
+    Revised: December 19, 2026</p>
   </main>
 </body>
 </html>
