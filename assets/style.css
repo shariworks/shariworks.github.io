@@ -20,3 +20,4 @@
 /* v5: the game is out - title art in the card, buttons in one row */
 .abyss.has-art{background:#061426 url(press/hero.jpg) center/cover}.abyss.has-art:before,.abyss.has-art:after{content:none}.abyss.has-art img{width:min(86%,460px);height:auto}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btns .btn{display:inline-flex;align-items:center;margin-top:0}
+.abyss.has-art.hakusen{background-image:url(../games/hakusen/img/key.webp);background-position:70% 50%;place-items:end start;padding:18px}.abyss.has-art.hakusen img{width:min(62%,300px)}
