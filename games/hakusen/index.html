@@ -90,6 +90,17 @@
     }
     // 上位5人。読み込めなければ欄ごと出さない
     const box = document.querySelector('#ranking'), api = box.dataset.api;
+    // 開いた人数を数える。送るのは「初めてか」「きょう初めてか」だけ（IDは送らない）
+    if (api && !navigator.webdriver) (() => {
+      const K = 'hakusen.visit', day = new Date(Date.now() + 324e5).toISOString().slice(0, 10), b = { at: 'page' };
+      let v = null;
+      try {
+        if (localStorage.getItem('hakusen.nocount')) return;
+        v = localStorage.getItem(K); b.first = !v; b.today = v !== day; localStorage.setItem(K, day);
+      } catch {}
+      fetch(api + '/v1/visits', { method: 'POST', body: JSON.stringify(b), keepalive: true })
+        .then(r => { if (!r.ok) throw 0; }).catch(() => { try { v ? localStorage.setItem(K, v) : localStorage.removeItem(K); } catch {} });
+    })();
     if (api) fetch(api + '/v1/ranking').then(r => r.ok ? r.json() : Promise.reject()).then(({ rows }) => {
       if (!rows.length) return;
       for (const row of rows.slice(0, 5)) {

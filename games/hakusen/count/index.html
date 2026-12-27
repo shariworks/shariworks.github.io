@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>来た人数 | 爆走！白線先生</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e2592f;color:#17181c;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-weight:700;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 14px 40px}h1{color:#fff;font-size:22px;margin:0 0 14px}
+.card{background:#fffdf3;border:5px solid #17181c;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big .card{margin:0;text-align:center}.big b{display:block;font-size:44px;line-height:1.15;font-variant-numeric:tabular-nums}.big span{font-size:14px}.big+.card{margin-top:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:7px 4px;border-bottom:1px solid #d8d2ba}th:first-child,td:first-child{text-align:left}th{font-size:12px;vertical-align:bottom}tr:last-child td{border-bottom:0}
+p{margin:0;font-size:14px;font-weight:400}label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}input{width:22px;height:22px;flex:none}a{color:#fff}
+</style>
+</head>
+<body>
+<main data-api="https://hakusen-ranking.abyssalbound-ranking.workers.dev">
+  <h1>爆走！白線先生　来た人数</h1>
+  <div class="big"><div class="card"><span>これまで</span><b id="all">…</b><span>人</span></div><div class="card"><span>きょう</span><b id="now">…</b><span>人</span></div></div>
+  <div class="card"><p id="msg" role="status">読み込み中…</p><table hidden><thead><tr><th>日付</th><th>来た人</th><th>うち初めて</th><th>紹介ページを<br>開いた回数</th><th>ゲームを<br>開いた回数</th></tr></thead><tbody></tbody></table></div>
+  <div class="card"><label><input type="checkbox" id="skip">このブラウザで開いた分は数えない</label><p>人数はブラウザごとに数えます。同じ人でも、スマホとPCの両方で開くと2人になります。</p></div>
+  <a href="../">紹介ページへ</a>
+</main>
+<script>
+const $ = q => document.querySelector(q), n = x => x.toLocaleString();
+const skip = $('#skip');
+try { skip.checked = !!localStorage.getItem('hakusen.nocount'); } catch { skip.disabled = true; }
+skip.onchange = () => { try { skip.checked ? localStorage.setItem('hakusen.nocount', '1') : localStorage.removeItem('hakusen.nocount'); } catch {} };
+fetch($('main').dataset.api + '/v1/visits').then(r => r.ok ? r.json() : Promise.reject()).then(({ today, total, days }) => {
+  $('#all').textContent = n(total.people);
+  $('#now').textContent = n(days.find(d => d.day === today)?.people ?? 0);
+  const date = s => s.split('-').slice(1).map(Number).join('月') + '日';
+  $('#msg').textContent = total.since ? `${date(total.since)}から数えています。下は直近30日です。` : 'まだだれも来ていません。';
+  for (const d of days) {
+    const tr = $('tbody').insertRow();
+    for (const t of [date(d.day), n(d.people), n(d.new_people), n(d.page_opens), n(d.game_opens)]) tr.insertCell().textContent = t;
+  }
+  $('table').hidden = !days.length;
+}).catch(() => { $('#all').textContent = $('#now').textContent = '–'; $('#msg').textContent = '読み込めませんでした。少し待ってから開き直してください。'; });
+</script>
+</body>
+</html>
